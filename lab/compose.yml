@@ -1,0 +1,25 @@
+# Three-machine lab for Vivek A. Images are pinned. Addresses in the
+# planted configs are RFC 5737 TEST-NET-1; this bridge is only so the
+# containers can start. Nothing is published.
+services:
+  viveka-web:
+    image: python:3.12-slim@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+    hostname: VIVEKA-WEB
+    container_name: viveka-web
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./fixtures/viveka-web:/opt/viveka.lab:ro
+  viveka-ca:
+    image: python:3.12-slim@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+    hostname: VIVEKA-CA
+    container_name: viveka-ca
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./fixtures/viveka-ca:/opt/viveka.lab:ro
+  viveka-sql:
+    image: python:3.12-slim@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+    hostname: VIVEKA-SQL
+    container_name: viveka-sql
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./fixtures/viveka-sql:/opt/viveka.lab:ro

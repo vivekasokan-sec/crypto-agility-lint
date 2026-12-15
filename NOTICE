@@ -1,0 +1,16 @@
+crypto-agility-lint
+Copyright 2026 Vivek Asokan
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+CWE
+
+CWE™ names and identifiers are used under the CWE Terms of Use, https://cwe.mitre.org/about/termsofuse.html: free to use for research, development and commercial purposes, on the condition that MITRE's copyright designation and the license are reproduced in any copy.
+
+CWE™ is free to use by any organization or individual for any research, development, and/or commercial purposes, per these CWE Terms of Use. Accordingly, The MITRE Corporation hereby grants you a non-exclusive, royalty-free license to use CWE for research, development, and commercial purposes. Any copy you make for such purposes is authorized on the condition that you reproduce MITRE's copyright designation and this license in any such copy. CWE is a trademark of The MITRE Corporation.
+
+Copyright © 2006–2026, The MITRE Corporation. CWE, CWSS, CWRAF, and the CWE logo are trademarks of The MITRE Corporation.
+
+OWASP
+
+Identifiers and short titles from OWASP lists are used with credit to OWASP. No OWASP descriptive text is copied. This project cites the identifier and short title OWASP Top 10 2021 A02, Cryptographic Failures, for CAL009.

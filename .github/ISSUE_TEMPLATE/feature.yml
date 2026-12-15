@@ -1,0 +1,18 @@
+name: Feature request
+description: A rule, language, or report change. Include how you would tell that it worked.
+title: "[feature] "
+labels: ["feature"]
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: How to tell it worked
+      description: A sample file and the finding you expect, or the finding that should stay quiet.
+    validations:
+      required: true

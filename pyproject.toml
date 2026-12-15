@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling==1.33.0", "setuptools==84.2.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crypto-agility-lint"
+version = "0.1.0"
+description = "Lint design choices that make a later cryptographic migration expensive."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "Vivek Asokan" }]
+keywords = ["cryptography", "linter", "crypto-agility"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = ["PyYAML==6.0.5"]
+
+[project.optional-dependencies]
+# pytest 9.2.0 is above 9.0.3, the fix for PYSEC-2026-1845 / CVE-2025-71176.
+dev = [
+    "hatchling==1.33.0",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+    "setuptools==84.2.1",
+    "types-PyYAML==6.0.12.20261206",
+]
+
+[project.scripts]
+crypto-agility-lint = "crypto_agility_lint.cli:main"
+
+[tool.hatch.build.targets.sdist.force-include]
+"NOTICE" = "NOTICE"
+"THIRD_PARTY" = "THIRD_PARTY"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crypto_agility_lint"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"NOTICE" = "crypto_agility_lint/NOTICE"
+"THIRD_PARTY" = "crypto_agility_lint/THIRD_PARTY"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["crypto_agility_lint"]
+mypy_path = "src"
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-15",
+  "repos": [
+    {
+      "id": "python",
+      "name": "pyjwt",
+      "url": "https://github.com/jpadilla/pyjwt",
+      "tag": "2.10.1",
+      "commit": "3ebbb22f30f2b1b41727b269a08b427e9a85d6bb",
+      "licence": "MIT",
+      "files_scanned": 47,
+      "files_skipped": 1,
+      "findings": 188,
+      "score": 40,
+      "rules": {
+        "CAL001": 139,
+        "CAL003": 49
+      }
+    },
+    {
+      "id": "go",
+      "name": "golang-jwt",
+      "url": "https://github.com/golang-jwt/jwt",
+      "tag": "v5.2.3",
+      "commit": "d83e545cee83663ad15137c8615900a60447baad",
+      "licence": "MIT",
+      "files_scanned": 48,
+      "files_skipped": 0,
+      "findings": 93,
+      "score": 62,
+      "rules": {
+        "CAL001": 92,
+        "CAL002": 1
+      }
+    },
+    {
+      "id": "java",
+      "name": "java-jwt",
+      "url": "https://github.com/auth0/java-jwt",
+      "tag": "4.5.2",
+      "commit": "695fd2bea64b8466b872a9d0c2e7019fee7ac86f",
+      "licence": "MIT",
+      "files_scanned": 78,
+      "files_skipped": 0,
+      "findings": 157,
+      "score": 70,
+      "rules": {
+        "CAL001": 157
+      }
+    },
+    {
+      "id": "javascript",
+      "name": "node-jsonwebtoken",
+      "url": "https://github.com/auth0/node-jsonwebtoken",
+      "tag": "v9.0.3",
+      "commit": "ed59e76ea37a80f54b833668c02a5271984dcba3",
+      "licence": "MIT",
+      "files_scanned": 50,
+      "files_skipped": 0,
+      "findings": 157,
+      "score": 10,
+      "rules": {
+        "CAL001": 138,
+        "CAL003": 13,
+        "CAL002": 6
+      }
+    }
+  ]
+}

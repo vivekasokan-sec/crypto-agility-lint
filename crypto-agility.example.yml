@@ -1,0 +1,13 @@
+# Copy to .crypto-agility.yml in the tree you scan.
+# CAL001-CAL005 do not fire in files matching policy_globs, or in any file
+# that contains the comment "crypto-agility: policy".
+fail_on: medium
+min_reason_length: 12
+disabled_rules: []
+exclude:
+  - "**/vendor/**"
+policy_globs:
+  - "**/crypto_policy.*"
+  - "**/crypto-policy.*"
+  - "crypto_policy.*"
+  - "crypto-policy.*"

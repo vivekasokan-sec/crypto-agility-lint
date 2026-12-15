@@ -1,0 +1,19 @@
+name: False positive
+description: A finding fired on a line that is not an algorithm selection, a fixed classical slot, or a missing version.
+title: "[false positive] "
+labels: ["false positive"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      placeholder: CAL001
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Smallest file that still fires
+      description: Fake values only. Say why this line is not the decision the rule describes.
+    validations:
+      required: true

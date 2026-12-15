@@ -1,0 +1,6 @@
+- id: crypto-agility-lint
+  name: crypto-agility-lint
+  description: Flag design choices that make a cryptographic migration expensive
+  entry: crypto-agility-lint scan --fail-on medium
+  language: python
+  types_or: [python, java, go, javascript, ts, yaml, json, ini]

@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-15",
+  "seed": 20261215,
+  "per_language": 8,
+  "sample_size": 32,
+  "true_positives": 23,
+  "false_positives": 9,
+  "precision": "23/32",
+  "cases": [
+    {
+      "corpus": "python",
+      "path": "tests/keys/jwk_keyset_only_unknown_alg.json",
+      "line": 1,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "JWK key type and algorithm fields name RSA."
+    },
+    {
+      "corpus": "python",
+      "path": "tests/test_api_jws.py",
+      "line": 687,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "A test assertion hard-codes the algorithm name ES256."
+    },
+    {
+      "corpus": "python",
+      "path": "tests/test_api_jws.py",
+      "line": 690,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "A test assertion hard-codes the algorithm name ES512."
+    },
+    {
+      "corpus": "python",
+      "path": "tests/keys/__init__.py",
+      "line": 57,
+      "rule_id": "CAL003",
+      "verdict": "true_positive",
+      "note": "A curve constructor selects secp521r1."
+    },
+    {
+      "corpus": "python",
+      "path": "jwt/algorithms.py",
+      "line": 871,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "A branch compares the curve name with Ed25519."
+    },
+    {
+      "corpus": "python",
+      "path": "jwt/utils.py",
+      "line": 136,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "An SSH key-type list names ecdsa-sha2-nistp384."
+    },
+    {
+      "corpus": "python",
+      "path": "jwt/api_jwk.py",
+      "line": 37,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "The code assigns the algorithm id ES384."
+    },
+    {
+      "corpus": "python",
+      "path": "tests/test_api_jwk.py",
+      "line": 53,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "A test writes alg RS256 into a JWK."
+    },
+    {
+      "corpus": "go",
+      "path": "ecdsa_test.go",
+      "line": 63,
+      "rule_id": "CAL001",
+      "verdict": "false_positive",
+      "note": "The ECDSA word is in an error string, not a selection."
+    },
+    {
+      "corpus": "go",
+      "path": "rsa.go",
+      "line": 76,
+      "rule_id": "CAL001",
+      "verdict": "false_positive",
+      "note": "The RSA word is in an error string about the key type."
+    },
+    {
+      "corpus": "go",
+      "path": "ecdsa.go",
+      "line": 99,
+      "rule_id": "CAL001",
+      "verdict": "false_positive",
+      "note": "The ECDSA word is in an error string about the key type."
+    },
+    {
+      "corpus": "go",
+      "path": "rsa.go",
+      "line": 25,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "The signing method is registered as RS256."
+    },
+    {
+      "corpus": "go",
+      "path": "ed25519_utils.go",
+      "line": 5,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "The import path crypto/ed25519 selects that algorithm."
+    },
+    {
+      "corpus": "go",
+      "path": "rsa_test.go",
+      "line": 125,
+      "rule_id": "CAL001",
+      "verdict": "false_positive",
+      "note": "The RSA word is in a test error string."
+    },
+    {
+      "corpus": "go",
+      "path": "rsa_pss.go",
+      "line": 91,
+      "rule_id": "CAL001",
+      "verdict": "false_positive",
+      "note": "The RSA word is in an error string about RSA-PSS verification."
+    },
+    {
+      "corpus": "go",
+      "path": "ed25519_test.go",
+      "line": 69,
+      "rule_id": "CAL001",
+      "verdict": "false_positive",
+      "note": "The Ed25519 word is in a test error string."
+    },
+    {
+      "corpus": "java",
+      "path": "lib/src/test/java/com/auth0/jwt/algorithms/ECDSAAlgorithmTest.java",
+      "line": 453,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "The test constructs an algorithm named ES256."
+    },
+    {
+      "corpus": "java",
+      "path": "lib/src/test/java/com/auth0/jwt/JWTTest.java",
+      "line": 500,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "The test expects the alg header ES384."
+    },
+    {
+      "corpus": "java",
+      "path": "lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java",
+      "line": 113,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "A key is loaded with the type name RSA."
+    },
+    {
+      "corpus": "java",
+      "path": "lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java",
+      "line": 299,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "A private key is loaded with the type name RSA."
+    },
+    {
+      "corpus": "java",
+      "path": "lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java",
+      "line": 314,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "The test expects the description SHA256withRSA."
+    },
+    {
+      "corpus": "java",
+      "path": "lib/src/test/java/com/auth0/jwt/algorithms/AlgorithmTest.java",
+      "line": 540,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "The test expects the name ES512."
+    },
+    {
+      "corpus": "java",
+      "path": "lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java",
+      "line": 273,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "A signing call loads a key with the type name RSA."
+    },
+    {
+      "corpus": "java",
+      "path": "lib/src/test/java/com/auth0/jwt/algorithms/RSAAlgorithmTest.java",
+      "line": 163,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "A verify call loads keys with the type name RSA."
+    },
+    {
+      "corpus": "javascript",
+      "path": "test/wrong_alg.tests.js",
+      "line": 28,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "jwt.verify is given the algorithm list RS256."
+    },
+    {
+      "corpus": "javascript",
+      "path": "sign.js",
+      "line": 16,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "The supported-algorithm list is edited to include PS512."
+    },
+    {
+      "corpus": "javascript",
+      "path": "test/rsa-public-key.tests.js",
+      "line": 38,
+      "rule_id": "CAL001",
+      "verdict": "false_positive",
+      "note": "The match is the filename rsa-private.pem, not an algorithm selection."
+    },
+    {
+      "corpus": "javascript",
+      "path": "test/validateAsymmetricKey.tests.js",
+      "line": 55,
+      "rule_id": "CAL001",
+      "verdict": "false_positive",
+      "note": "The match is the filename dsa-private.pem, not an algorithm selection."
+    },
+    {
+      "corpus": "javascript",
+      "path": "verify.js",
+      "line": 18,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "The RSA algorithm list is edited to include PS512."
+    },
+    {
+      "corpus": "javascript",
+      "path": "test/jwt.malicious.tests.js",
+      "line": 19,
+      "rule_id": "CAL002",
+      "verdict": "true_positive",
+      "note": "modulusLength is the literal 2048."
+    },
+    {
+      "corpus": "javascript",
+      "path": "test/jwt.malicious.tests.js",
+      "line": 15,
+      "rule_id": "CAL001",
+      "verdict": "true_positive",
+      "note": "The accepted algorithm list names RS256 and HS256."
+    },
+    {
+      "corpus": "javascript",
+      "path": "test/validateAsymmetricKey.tests.js",
+      "line": 119,
+      "rule_id": "CAL001",
+      "verdict": "false_positive",
+      "note": "The RSA word is inside a test title, not a selection."
+    }
+  ]
+}

@@ -1,0 +1,577 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "crypto-agility-lint",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "CAL001",
+              "name": "hardcoded-algorithm",
+              "shortDescription": {
+                "text": "hardcoded-algorithm"
+              },
+              "fullDescription": {
+                "text": "An algorithm literal or algorithm-specific constructor outside the policy module has to be found and edited by hand when you migrate. CWE-547 is the maintainability weakness for hard-coded security-relevant constants, not a claim that the algorithm itself is broken. AES-256-GCM is a current choice and still fails this rule when it is copied into call sites."
+              },
+              "help": {
+                "text": "Put the algorithm id in one policy module: a file named crypto_policy.* or crypto-policy.*, or any file that contains the comment `crypto-agility: policy`. Call sites should import that symbol or take the algorithm as a parameter (`hashlib.new(name)`, not `hashlib.sha256`). Do not use the policy module as a place to keep a broken primitive."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-547"
+                ],
+                "tags": [
+                  "cryptographic-agility"
+                ]
+              }
+            },
+            {
+              "id": "CAL002",
+              "name": "hardcoded-key-size",
+              "shortDescription": {
+                "text": "hardcoded-key-size"
+              },
+              "fullDescription": {
+                "text": "A numeric key length at the call site (rsa.generate(2048), modulusLength: 2048, key_size=256) will be missed when the policy changes. Lengths that are also too small for new protection under NIST SP 800-131A Rev. 2 (RSA moduli under 2048 bits, or 512/768/1024) carry CWE-326 on the finding as well as CWE-547. The rule assumes these integers are bit lengths."
+              },
+              "help": {
+                "text": "Read the length from the policy module. If a protocol really cannot change the length yet, keep the constant beside a format version so the next length is a new version rather than a rewrite. Replace RSA moduli under 2048 bits; do not only relocate them."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-547"
+                ],
+                "tags": [
+                  "cryptographic-agility"
+                ]
+              }
+            },
+            {
+              "id": "CAL003",
+              "name": "hardcoded-curve",
+              "shortDescription": {
+                "text": "hardcoded-curve"
+              },
+              "fullDescription": {
+                "text": "Curve choices such as P-256, secp256r1, and X25519 are usually baked into a constructor (elliptic.P256, ec.SECP256R1, ECGenParameterSpec). Swapping the curve, or leaving elliptic curves entirely, means finding every constructor. Curves under the SP 800-131A Rev. 2 floor of 224-bit order (P-192, secp192r1, prime192v1) also carry CWE-326."
+              },
+              "help": {
+                "text": "Name the curve once in the policy module and pass it into key generation. Avoid API wrappers that can only build one curve. Ed25519 is reported as an algorithm (CAL001), not as a curve, so it is not counted twice."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-547"
+                ],
+                "tags": [
+                  "cryptographic-agility"
+                ]
+              }
+            },
+            {
+              "id": "CAL004",
+              "name": "hardcoded-oid",
+              "shortDescription": {
+                "text": "hardcoded-oid"
+              },
+              "fullDescription": {
+                "text": "Object identifiers are easy to copy into encoders and then forget. The matcher uses an explicit list (RFC 8410 for Ed25519/X25519 and the NIST CSOR AES arc). It does not treat every dotted number as cryptographic. An OID whose registered mode is ECB also carries CWE-327; it is still this rule, not a second deprecated-primitive hit."
+              },
+              "help": {
+                "text": "Keep OIDs next to the algorithm names in the policy module. Retire OIDs for deprecated constructions instead of centralizing them. An OID that is not on the built-in list is a known false negative."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-547"
+                ],
+                "tags": [
+                  "cryptographic-agility"
+                ]
+              }
+            },
+            {
+              "id": "CAL005",
+              "name": "hardcoded-cipher-suite",
+              "shortDescription": {
+                "text": "hardcoded-cipher-suite"
+              },
+              "fullDescription": {
+                "text": "TLS cipher suites (IANA TLS_* names and OpenSSL ECDHE-RSA-AES... names) list the key exchange, bulk cipher, and hash in one literal. A migration that changes any of those has to edit every list. Suites that still use SHA-1 (the TLS `_SHA` suffix) or RC4 are also reported as deprecated primitives."
+              },
+              "help": {
+                "text": "Keep one ordered suite list in the policy module. Everything else should reference that list. Drop suites that name a deprecated primitive instead of moving them into policy."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-547"
+                ],
+                "tags": [
+                  "cryptographic-agility"
+                ]
+              }
+            },
+            {
+              "id": "CAL006",
+              "name": "fixed-classical-buffer",
+              "shortDescription": {
+                "text": "fixed-classical-buffer"
+              },
+              "fullDescription": {
+                "text": "A signature, public key, or ciphertext slot sized for a classical object (64, 65, 128, 256, 384, or 512 bytes) cannot hold ML-DSA signatures (FIPS 204 Table 2: 2420 bytes and up) or ML-KEM ciphertexts (FIPS 203 Table 3: 768 bytes and up). There is no CWE that means 'this buffer is the wrong size for a future algorithm', so this rule is unmapped. Thirty-two-byte digest and shared-secret slots are intentionally ignored: those outputs do not grow under ML-KEM, and the size is too common to flag."
+              },
+              "help": {
+                "text": "Store signatures, public keys, and ciphertexts in a length-prefixed or dynamically sized field (Go slice, Java byte[] without a fixed new byte[N], Python bytearray without a classical N, SQL BYTEA / BLOB without a classical width). Put the maximum you are willing to accept in the policy, next to a format version, and set it from the largest algorithm you plan to accept rather than from RSA-2048 or Ed25519."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [],
+                "tags": [
+                  "cryptographic-agility"
+                ]
+              }
+            },
+            {
+              "id": "CAL007",
+              "name": "schema-without-version",
+              "shortDescription": {
+                "text": "schema-without-version"
+              },
+              "fullDescription": {
+                "text": "A table or schema that stores an algorithm name, or a cryptographic value, without a format/schema version column cannot grow a second representation. Consumers will infer the algorithm from whatever was true when the table was created. No CWE maps cleanly onto a missing schema version; this is a design smell, not a present-tense cryptographic failure."
+              },
+              "help": {
+                "text": "Add an explicit version column (format_version, schema_version, or a name ending in _version) in the same table as the algorithm or crypto value. Do not encode the algorithm by using a fixed column width. Keep algorithm identifiers in the policy module even after the column exists."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [],
+                "tags": [
+                  "cryptographic-agility"
+                ]
+              }
+            },
+            {
+              "id": "CAL008",
+              "name": "wire-without-version",
+              "shortDescription": {
+                "text": "wire-without-version"
+              },
+              "fullDescription": {
+                "text": "A serialized struct, dataclass, or TypeScript type that carries an algorithm field and a signature or ciphertext, and has no version field, has the same problem on the wire. Parsers will assume one layout forever. Unmapped for the same reason as CAL007."
+              },
+              "help": {
+                "text": "Add a version field and branch on it before reading the rest of the message. Prefer a dynamic buffer for the cryptographic value. A policy map that only names algorithms, with no signature or ciphertext sibling, is not treated as a message."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [],
+                "tags": [
+                  "cryptographic-agility"
+                ]
+              }
+            },
+            {
+              "id": "CAL009",
+              "name": "deprecated-primitive",
+              "shortDescription": {
+                "text": "deprecated-primitive"
+              },
+              "fullDescription": {
+                "text": "DES, RC4, RC2, Blowfish, and ECB are reported under CWE-327 (broken or risky algorithm). MD5, MD4, MD2, and SHA-1 are reported under CWE-328 (weak hash); SHA-1 also carries CWE-327 because SP 800-131A Rev. 2 disallows it for general signature generation. Three-key TDEA is disallowed for encryption after 2023 in that publication. A finding lists only the CWE ids that fit that primitive. This is the one rule that overlaps Bandit and Semgrep; it is here so a migration report includes algorithms you should not carry forward."
+              },
+              "help": {
+                "text": "Replace the primitive. Do not relocate it into the policy module and keep using it. Python hashlib calls passed usedforsecurity=False are not reported: that flag is an explicit non-security use, and this linter does not try to second-guess it. SHA-1 in a context that NIST still allows (no collision resistance required) is a known false positive unless that flag is present."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-327",
+                  "CWE-328"
+                ],
+                "tags": [
+                  "cryptographic-agility"
+                ]
+              }
+            },
+            {
+              "id": "CAL900",
+              "name": "invalid-suppression",
+              "shortDescription": {
+                "text": "invalid-suppression"
+              },
+              "fullDescription": {
+                "text": "A suppression comment was present but was not applied. Silent failure here would hide findings. This is a linter diagnostic, not a property of the code's cryptography, so it is not scored and it has no CWE."
+              },
+              "help": {
+                "text": "Use `crypto-agility: ignore CAL00N reason: <at least 12 characters>` on the same line, `ignore-next-line` on the preceding line, or `ignore-file` in a file-level comment. The reason should say why the exception is acceptable. Unknown rule ids are rejected."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "cwe": [],
+                "tags": [
+                  "cryptographic-agility"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CAL004",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "OID 1.3.101.112 (id-Ed25519) is hard-coded. Keep object identifiers with the algorithm policy, not in each encoder."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "viveka-ca/issued.py"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 7,
+                  "snippet": {
+                    "text": "OID = \"1.3.101.112\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": [
+              "CWE-547"
+            ]
+          }
+        },
+        {
+          "ruleId": "CAL009",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "MD5 is constructed directly. Replace the primitive; do not only move the call into a policy module."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "viveka-ca/issued.py"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "return hashlib.md5(data).digest()"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": [
+              "CWE-328"
+            ]
+          }
+        },
+        {
+          "ruleId": "CAL007",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "Schema mapping stores an algorithm or cryptographic value without a version field."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "viveka-sql/schema.yaml"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 1,
+                  "snippet": {
+                    "text": "algorithm: varchar(32)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": []
+          }
+        },
+        {
+          "ruleId": "CAL006",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "Buffer signature is fixed at 256 bytes, a classical signature, point, or modulus width. ML-DSA signatures start at 2420 bytes (FIPS 204 Table 2) and ML-KEM ciphertexts start at 768 bytes (FIPS 203 Table 3); this slot cannot hold them. Use a dynamic or length-prefixed field."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "viveka-sql/schema.yaml"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 1,
+                  "snippet": {
+                    "text": "signature: binary(256)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": []
+          }
+        },
+        {
+          "ruleId": "CAL001",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "SHA-256 is chosen by a constructor outside the policy module. Call hashlib.new with a name that comes from policy."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "viveka-web/app.py"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "return hashlib.sha256(data).digest()"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": [
+              "CWE-547"
+            ]
+          }
+        },
+        {
+          "ruleId": "CAL005",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Cipher suite TLS_RSA_WITH_3DES_EDE_CBC_SHA is a literal. Keep the suite list in the policy module so a migration edits it once."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "viveka-web/app.py"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "SUITE = \"TLS_RSA_WITH_3DES_EDE_CBC_SHA\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": [
+              "CWE-547"
+            ]
+          }
+        },
+        {
+          "ruleId": "CAL009",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "3DES is a deprecated or disallowed primitive inside cipher suite TLS_RSA_WITH_3DES_EDE_CBC_SHA. Replace the suite; do not only move it into policy."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "viveka-web/app.py"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "SUITE = \"TLS_RSA_WITH_3DES_EDE_CBC_SHA\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": [
+              "CWE-327"
+            ]
+          }
+        },
+        {
+          "ruleId": "CAL009",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "Cipher suite TLS_RSA_WITH_3DES_EDE_CBC_SHA ends in SHA, which in TLS names is SHA-1. SP 800-131A Rev. 2 disallows SHA-1 for general signature generation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "viveka-web/app.py"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "SUITE = \"TLS_RSA_WITH_3DES_EDE_CBC_SHA\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": [
+              "CWE-327",
+              "CWE-328"
+            ]
+          }
+        },
+        {
+          "ruleId": "CAL002",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Key length 1024 is hard-coded and is below the SP 800-131A Rev. 2 floor for applying new protection (RSA moduli under 2048 bits). Replace it; do not only relocate the literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "viveka-web/app.py"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 1,
+                  "snippet": {
+                    "text": "RSA_BITS = 1024"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": [
+              "CWE-547",
+              "CWE-326"
+            ]
+          }
+        },
+        {
+          "ruleId": "CAL006",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "Buffer signature is fixed at 256 bytes, a classical signature, point, or modulus width. ML-DSA signatures start at 2420 bytes (FIPS 204 Table 2) and ML-KEM ciphertexts start at 768 bytes (FIPS 203 Table 3); this slot cannot hold them. Use a dynamic or length-prefixed field."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "viveka-web/app.py"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 1,
+                  "snippet": {
+                    "text": "signature = bytearray(256)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": []
+          }
+        },
+        {
+          "ruleId": "CAL005",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Cipher suite TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 is a literal. Keep the suite list in the policy module so a migration edits it once."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "viveka-web/listeners.yaml"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 1,
+                  "snippet": {
+                    "text": "cipher_suite: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": [
+              "CWE-547"
+            ]
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "agilityScore": 0,
+            "agilityBand": "crypto choices are structural",
+            "scoreFormula": "score = max(0, 100 - sum over rules of min(30, severity_points * finding_count)); severity_points are high=15, medium=8, low=3, note=0",
+            "authorizedUse": "Authorized use: run this tool only on source code and configuration you own or are explicitly authorized to assess. It reads files on the local machine and does not contact network services."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Scan staged source and config. Exit 1 when a finding meets the default threshold.
+set -euo pipefail
+
+if command -v crypto-agility-lint >/dev/null 2>&1; then
+  runner=(crypto-agility-lint)
+elif command -v python3 >/dev/null 2>&1; then
+  runner=(python3 -m crypto_agility_lint)
+else
+  echo "crypto-agility-lint: neither the CLI nor python3 is on PATH" >&2
+  exit 2
+fi
+
+files=()
+while IFS= read -r -d '' file; do
+  case "$file" in
+    *.py | *.java | *.go | *.js | *.jsx | *.mjs | *.cjs | *.ts | *.tsx | *.yaml | *.yml | *.json | *.ini | *.cfg)
+      files+=("$file")
+      ;;
+  esac
+done < <(git diff --cached --name-only --diff-filter=ACM -z)
+
+if [[ ${#files[@]} -eq 0 ]]; then
+  exit 0
+fi
+
+exec "${runner[@]}" scan --fail-on medium "${files[@]}"

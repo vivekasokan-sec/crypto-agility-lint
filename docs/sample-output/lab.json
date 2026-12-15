@@ -1,0 +1,208 @@
+{
+  "tool": {
+    "name": "crypto-agility-lint",
+    "version": "0.1.0"
+  },
+  "authorized_use": "Authorized use: run this tool only on source code and configuration you own or are explicitly authorized to assess. It reads files on the local machine and does not contact network services.",
+  "root": "lab/fixtures",
+  "files_scanned": 7,
+  "files_skipped": 0,
+  "policy_files": [
+    "viveka-ca/crypto_policy.py"
+  ],
+  "score": {
+    "value": 0,
+    "band": "crypto choices are structural",
+    "files_scanned": 7,
+    "points_deducted": 110,
+    "formula": "score = max(0, 100 - sum over rules of min(30, severity_points * finding_count)); severity_points are high=15, medium=8, low=3, note=0",
+    "penalties": [
+      {
+        "rule_id": "CAL001",
+        "severity": "medium",
+        "count": 1,
+        "raw_points": 8,
+        "points": 8,
+        "capped": false
+      },
+      {
+        "rule_id": "CAL002",
+        "severity": "medium",
+        "count": 1,
+        "raw_points": 8,
+        "points": 8,
+        "capped": false
+      },
+      {
+        "rule_id": "CAL004",
+        "severity": "low",
+        "count": 1,
+        "raw_points": 3,
+        "points": 3,
+        "capped": false
+      },
+      {
+        "rule_id": "CAL005",
+        "severity": "medium",
+        "count": 2,
+        "raw_points": 16,
+        "points": 16,
+        "capped": false
+      },
+      {
+        "rule_id": "CAL006",
+        "severity": "high",
+        "count": 2,
+        "raw_points": 30,
+        "points": 30,
+        "capped": false
+      },
+      {
+        "rule_id": "CAL007",
+        "severity": "high",
+        "count": 1,
+        "raw_points": 15,
+        "points": 15,
+        "capped": false
+      },
+      {
+        "rule_id": "CAL009",
+        "severity": "high",
+        "count": 3,
+        "raw_points": 45,
+        "points": 30,
+        "capped": true
+      }
+    ]
+  },
+  "findings": [
+    {
+      "rule_id": "CAL004",
+      "severity": "low",
+      "path": "viveka-ca/issued.py",
+      "line": 5,
+      "column": 7,
+      "message": "OID 1.3.101.112 (id-Ed25519) is hard-coded. Keep object identifiers with the algorithm policy, not in each encoder.",
+      "snippet": "OID = \"1.3.101.112\"",
+      "cwe": [
+        "CWE-547"
+      ]
+    },
+    {
+      "rule_id": "CAL009",
+      "severity": "high",
+      "path": "viveka-ca/issued.py",
+      "line": 9,
+      "column": 12,
+      "message": "MD5 is constructed directly. Replace the primitive; do not only move the call into a policy module.",
+      "snippet": "return hashlib.md5(data).digest()",
+      "cwe": [
+        "CWE-328"
+      ]
+    },
+    {
+      "rule_id": "CAL007",
+      "severity": "high",
+      "path": "viveka-sql/schema.yaml",
+      "line": 6,
+      "column": 1,
+      "message": "Schema mapping stores an algorithm or cryptographic value without a version field.",
+      "snippet": "algorithm: varchar(32)",
+      "cwe": []
+    },
+    {
+      "rule_id": "CAL006",
+      "severity": "high",
+      "path": "viveka-sql/schema.yaml",
+      "line": 7,
+      "column": 1,
+      "message": "Buffer signature is fixed at 256 bytes, a classical signature, point, or modulus width. ML-DSA signatures start at 2420 bytes (FIPS 204 Table 2) and ML-KEM ciphertexts start at 768 bytes (FIPS 203 Table 3); this slot cannot hold them. Use a dynamic or length-prefixed field.",
+      "snippet": "signature: binary(256)",
+      "cwe": []
+    },
+    {
+      "rule_id": "CAL001",
+      "severity": "medium",
+      "path": "viveka-web/app.py",
+      "line": 10,
+      "column": 12,
+      "message": "SHA-256 is chosen by a constructor outside the policy module. Call hashlib.new with a name that comes from policy.",
+      "snippet": "return hashlib.sha256(data).digest()",
+      "cwe": [
+        "CWE-547"
+      ]
+    },
+    {
+      "rule_id": "CAL005",
+      "severity": "medium",
+      "path": "viveka-web/app.py",
+      "line": 13,
+      "column": 9,
+      "message": "Cipher suite TLS_RSA_WITH_3DES_EDE_CBC_SHA is a literal. Keep the suite list in the policy module so a migration edits it once.",
+      "snippet": "SUITE = \"TLS_RSA_WITH_3DES_EDE_CBC_SHA\"",
+      "cwe": [
+        "CWE-547"
+      ]
+    },
+    {
+      "rule_id": "CAL009",
+      "severity": "high",
+      "path": "viveka-web/app.py",
+      "line": 13,
+      "column": 9,
+      "message": "3DES is a deprecated or disallowed primitive inside cipher suite TLS_RSA_WITH_3DES_EDE_CBC_SHA. Replace the suite; do not only move it into policy.",
+      "snippet": "SUITE = \"TLS_RSA_WITH_3DES_EDE_CBC_SHA\"",
+      "cwe": [
+        "CWE-327"
+      ]
+    },
+    {
+      "rule_id": "CAL009",
+      "severity": "high",
+      "path": "viveka-web/app.py",
+      "line": 13,
+      "column": 9,
+      "message": "Cipher suite TLS_RSA_WITH_3DES_EDE_CBC_SHA ends in SHA, which in TLS names is SHA-1. SP 800-131A Rev. 2 disallows SHA-1 for general signature generation.",
+      "snippet": "SUITE = \"TLS_RSA_WITH_3DES_EDE_CBC_SHA\"",
+      "cwe": [
+        "CWE-327",
+        "CWE-328"
+      ]
+    },
+    {
+      "rule_id": "CAL002",
+      "severity": "medium",
+      "path": "viveka-web/app.py",
+      "line": 14,
+      "column": 1,
+      "message": "Key length 1024 is hard-coded and is below the SP 800-131A Rev. 2 floor for applying new protection (RSA moduli under 2048 bits). Replace it; do not only relocate the literal.",
+      "snippet": "RSA_BITS = 1024",
+      "cwe": [
+        "CWE-547",
+        "CWE-326"
+      ]
+    },
+    {
+      "rule_id": "CAL006",
+      "severity": "high",
+      "path": "viveka-web/app.py",
+      "line": 15,
+      "column": 1,
+      "message": "Buffer signature is fixed at 256 bytes, a classical signature, point, or modulus width. ML-DSA signatures start at 2420 bytes (FIPS 204 Table 2) and ML-KEM ciphertexts start at 768 bytes (FIPS 203 Table 3); this slot cannot hold them. Use a dynamic or length-prefixed field.",
+      "snippet": "signature = bytearray(256)",
+      "cwe": []
+    },
+    {
+      "rule_id": "CAL005",
+      "severity": "medium",
+      "path": "viveka-web/listeners.yaml",
+      "line": 5,
+      "column": 1,
+      "message": "Cipher suite TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 is a literal. Keep the suite list in the policy module so a migration edits it once.",
+      "snippet": "cipher_suite: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "cwe": [
+        "CWE-547"
+      ]
+    }
+  ]
+}

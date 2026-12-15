@@ -1,0 +1,6 @@
+
+tables:
+  api_tokens:
+    columns:
+      algorithm: varchar(32)
+      id: integer

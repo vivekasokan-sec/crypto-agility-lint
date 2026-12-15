@@ -1,0 +1,8 @@
+# Same host, with a version column. signature has no classical width.
+host: sql.viveka.lab
+address: 192.0.2.12
+account: svc-viveka-backup
+columns:
+  format_version: integer
+  algorithm: varchar(32)
+  signature: bytea

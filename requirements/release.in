@@ -1,0 +1,4 @@
+# Hash-locked by requirements/release.lock. Used only by the tag release workflow.
+#   pip-compile --generate-hashes --allow-unsafe --resolver=backtracking \
+#     --output-file=requirements/release.lock requirements/release.in
+cyclonedx-bom==9.0.2

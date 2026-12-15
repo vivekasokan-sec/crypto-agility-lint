@@ -1,0 +1,5 @@
+
+token:
+  format_version: 1
+  alg: from-policy
+  signature: aabb

@@ -1,0 +1,342 @@
+{
+  "description": "Labelled corpus. expect is the set of rule ids that should fire at least once. An empty list is a near-miss that must stay clean.",
+  "files": [
+    {
+      "path": "bad/go_algorithm.go",
+      "expect": [
+        "CAL001"
+      ]
+    },
+    {
+      "path": "bad/go_buffer.go",
+      "expect": [
+        "CAL006"
+      ]
+    },
+    {
+      "path": "bad/go_curve.go",
+      "expect": [
+        "CAL003"
+      ]
+    },
+    {
+      "path": "bad/go_deprecated.go",
+      "expect": [
+        "CAL009"
+      ]
+    },
+    {
+      "path": "bad/go_key_size.go",
+      "expect": [
+        "CAL001",
+        "CAL002"
+      ]
+    },
+    {
+      "path": "bad/go_schema.go",
+      "expect": [
+        "CAL007"
+      ]
+    },
+    {
+      "path": "bad/go_wire.go",
+      "expect": [
+        "CAL008"
+      ]
+    },
+    {
+      "path": "bad/ini_algorithm.ini",
+      "expect": [
+        "CAL001"
+      ]
+    },
+    {
+      "path": "bad/java_algorithm.java",
+      "expect": [
+        "CAL001"
+      ]
+    },
+    {
+      "path": "bad/java_buffer.java",
+      "expect": [
+        "CAL006"
+      ]
+    },
+    {
+      "path": "bad/java_curve.java",
+      "expect": [
+        "CAL003"
+      ]
+    },
+    {
+      "path": "bad/java_deprecated.java",
+      "expect": [
+        "CAL009"
+      ]
+    },
+    {
+      "path": "bad/java_key_size.java",
+      "expect": [
+        "CAL001",
+        "CAL002"
+      ]
+    },
+    {
+      "path": "bad/java_oid.java",
+      "expect": [
+        "CAL004"
+      ]
+    },
+    {
+      "path": "bad/java_suite.java",
+      "expect": [
+        "CAL005"
+      ]
+    },
+    {
+      "path": "bad/java_suite_sha1.java",
+      "expect": [
+        "CAL005",
+        "CAL009"
+      ]
+    },
+    {
+      "path": "bad/js_buffer.js",
+      "expect": [
+        "CAL006"
+      ]
+    },
+    {
+      "path": "bad/js_deprecated.js",
+      "expect": [
+        "CAL009"
+      ]
+    },
+    {
+      "path": "bad/json_algorithm.json",
+      "expect": [
+        "CAL001"
+      ]
+    },
+    {
+      "path": "bad/json_wire.json",
+      "expect": [
+        "CAL001",
+        "CAL008"
+      ]
+    },
+    {
+      "path": "bad/py_algorithm.py",
+      "expect": [
+        "CAL001"
+      ]
+    },
+    {
+      "path": "bad/py_bad_suppression.py",
+      "expect": [
+        "CAL001",
+        "CAL900"
+      ]
+    },
+    {
+      "path": "bad/py_buffer.py",
+      "expect": [
+        "CAL006"
+      ]
+    },
+    {
+      "path": "bad/py_curve.py",
+      "expect": [
+        "CAL003"
+      ]
+    },
+    {
+      "path": "bad/py_deprecated.py",
+      "expect": [
+        "CAL009"
+      ]
+    },
+    {
+      "path": "bad/py_key_size.py",
+      "expect": [
+        "CAL002"
+      ]
+    },
+    {
+      "path": "bad/py_oid.py",
+      "expect": [
+        "CAL004"
+      ]
+    },
+    {
+      "path": "bad/py_policy_deprecated.py",
+      "expect": [
+        "CAL009"
+      ]
+    },
+    {
+      "path": "bad/py_schema.py",
+      "expect": [
+        "CAL007"
+      ]
+    },
+    {
+      "path": "bad/py_schema_fixed.py",
+      "expect": [
+        "CAL006",
+        "CAL007"
+      ]
+    },
+    {
+      "path": "bad/py_weak_rsa.py",
+      "expect": [
+        "CAL002"
+      ]
+    },
+    {
+      "path": "bad/py_wire.py",
+      "expect": [
+        "CAL008"
+      ]
+    },
+    {
+      "path": "bad/ts_algorithm.ts",
+      "expect": [
+        "CAL001"
+      ]
+    },
+    {
+      "path": "bad/ts_key_size.ts",
+      "expect": [
+        "CAL001",
+        "CAL002"
+      ]
+    },
+    {
+      "path": "bad/ts_wire.ts",
+      "expect": [
+        "CAL008"
+      ]
+    },
+    {
+      "path": "bad/yaml_algorithm.yaml",
+      "expect": [
+        "CAL001"
+      ]
+    },
+    {
+      "path": "bad/yaml_deprecated.yaml",
+      "expect": [
+        "CAL009"
+      ]
+    },
+    {
+      "path": "bad/yaml_schema.yaml",
+      "expect": [
+        "CAL007"
+      ]
+    },
+    {
+      "path": "bad/yaml_suite.yaml",
+      "expect": [
+        "CAL005"
+      ]
+    },
+    {
+      "path": "good/crypto-policy.yaml",
+      "expect": []
+    },
+    {
+      "path": "good/crypto_policy.py",
+      "expect": []
+    },
+    {
+      "path": "good/go_digest.go",
+      "expect": []
+    },
+    {
+      "path": "good/go_internal.go",
+      "expect": []
+    },
+    {
+      "path": "good/go_versioned_wire.go",
+      "expect": []
+    },
+    {
+      "path": "good/ini_plain.ini",
+      "expect": []
+    },
+    {
+      "path": "good/java_unrelated.java",
+      "expect": []
+    },
+    {
+      "path": "good/js_dynamic.js",
+      "expect": []
+    },
+    {
+      "path": "good/json_versioned.json",
+      "expect": []
+    },
+    {
+      "path": "good/py_comment.py",
+      "expect": []
+    },
+    {
+      "path": "good/py_ignore_file.py",
+      "expect": []
+    },
+    {
+      "path": "good/py_ignore_next.py",
+      "expect": []
+    },
+    {
+      "path": "good/py_indirection.py",
+      "expect": []
+    },
+    {
+      "path": "good/py_noncrypto_buffer.py",
+      "expect": []
+    },
+    {
+      "path": "good/py_noncrypto_oid.py",
+      "expect": []
+    },
+    {
+      "path": "good/py_suppressed.py",
+      "expect": []
+    },
+    {
+      "path": "good/py_usedforsecurity.py",
+      "expect": []
+    },
+    {
+      "path": "good/py_versioned_schema.py",
+      "expect": []
+    },
+    {
+      "path": "good/py_versioned_sql.py",
+      "expect": []
+    },
+    {
+      "path": "good/py_versioned_wire.py",
+      "expect": []
+    },
+    {
+      "path": "good/py_words.py",
+      "expect": []
+    },
+    {
+      "path": "good/ts_dynamic.ts",
+      "expect": []
+    },
+    {
+      "path": "good/ts_versioned.ts",
+      "expect": []
+    },
+    {
+      "path": "good/yaml_versioned.yaml",
+      "expect": []
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: Bug
+description: The checker crashed, or the result on code you can share does not match the documented rules.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the command, the exit code, and the smallest file that shows it. Use fake values only.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `crypto-agility-lint --version`, and the Python version.
+    validations:
+      required: true

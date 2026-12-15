@@ -1,0 +1,7 @@
+# VIVEKA-SQL, sql.viveka.lab, 192.0.2.12, account svc-viveka-backup.
+host: sql.viveka.lab
+address: 192.0.2.12
+account: svc-viveka-backup
+columns:
+  algorithm: varchar(32)
+  signature: binary(256)
