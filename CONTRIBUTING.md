@@ -33,4 +33,3 @@ pip-compile --generate-hashes --allow-unsafe --resolver=backtracking \
 
 Modules stay short and typed. The public command is `crypto-agility-lint`. The authorized-use sentence in `crypto_agility_lint.explain.AUTHORIZED_USE` is the one that appears in `--help`, the text report, and the README. Change it in that one place.
 
-The author line is "Vivek Asokan".

@@ -22,10 +22,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def main() -> int:
     expected = json.loads((ROOT / "docs/expected/public.json").read_text(encoding="utf-8"))
     hand = json.loads((ROOT / "docs/expected/hand-check.json").read_text(encoding="utf-8"))
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    validation = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
     problems: list[str] = []
-    if hand["precision"] not in readme:
-        problems.append(f"README is missing the hand-check precision {hand['precision']}")
+    if hand["precision"] not in validation:
+        problems.append(f"VALIDATION.md is missing the hand-check precision {hand['precision']}")
     verdicts = Counter(case["verdict"] for case in hand["cases"])
     if verdicts["true_positive"] != hand["true_positives"]:
         problems.append("hand-check true_positive count does not match the cases")

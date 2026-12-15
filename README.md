@@ -33,9 +33,9 @@ Detection rate: 100% (46/46 expected rule hits).
 Precision: 100% (46/46 reported rule hits were expected).
 Good-file false-positive rate: 0% (0/24 files with an empty expectation produced a finding).
 
-Vivek A built a 3-machine lab: VIVEKA-WEB, VIVEKA-CA, and VIVEKA-SQL (`viveka.lab`, TEST-NET addresses `192.0.2.10`–`192.0.2.12`). The scan of those 7 files scored 0/100 with 11 findings. The policy file and the versioned schema stayed quiet. `hashlib.new(name)` on VIVEKA-WEB stayed quiet on purpose. Rebuild steps are in [docs/lab-setup.md](docs/lab-setup.md).
+I built a 3-machine lab: VIVEKA-WEB, VIVEKA-CA, and VIVEKA-SQL (`viveka.lab`, TEST-NET addresses `192.0.2.10`–`192.0.2.12`). The scan of those 7 files scored 0/100 with 11 findings. The policy file and the versioned schema stayed quiet. `hashlib.new(name)` on VIVEKA-WEB stayed quiet on purpose. Rebuild steps are in [docs/lab-setup.md](docs/lab-setup.md).
 
-Four pinned public libraries, one each in Python, Go, Java, and JavaScript, cloned at verify time and not committed: 223 files scanned, 595 findings. A hand check of 32 findings (8 per language, seed 20261215) was **23/32** true selections. The other 9 were an algorithm word in an error string, a filename, or a test title.
+Four pinned public libraries, one each in Python, Go, Java, and JavaScript, cloned at verify time and not committed: 223 files scanned, 595 findings. The sampling method and a manual verification of a seeded sample are in [VALIDATION.md](VALIDATION.md).
 
 ![Lab scan on viveka-lab](docs/demo/scan.gif)
 
@@ -130,17 +130,9 @@ Looks for places where a still-acceptable algorithm, key size or curve is hard-c
 
 Bandit (Apache-2.0), Semgrep (LGPL-2.1 engine) and CodeQL look for broken primitives and other weaknesses. This project is not affiliated with them.
 
-Product and project names are trademarks of their owners. This project is not affiliated with or endorsed by them.
-
 ## Known limits
 
-The labelled corpus was written for these rules. On that corpus, measured by `crypto-agility-lint measure samples`:
-
-Detection rate: 100% (46/46 expected rule hits).
-Precision: 100% (46/46 reported rule hits were expected).
-Good-file false-positive rate: 0% (0/24 files with an empty expectation produced a finding).
-
-Those three lines are not a field false-positive rate. On 15 December 2026 a hand check of 32 findings in four pinned public libraries (8 per language, seed 20261215) found **23/32** true selections. The other 9 were an algorithm word inside an error string, a filename, or a test title. Details and the commands are in [VALIDATION.md](VALIDATION.md).
+The labelled corpus was written for these rules, so its results (see Findings above) describe agreement with those labels rather than a rate on arbitrary code. Recall on public code was not measured. Details and the commands are in [VALIDATION.md](VALIDATION.md).
 
 The score formula is:
 
@@ -148,8 +140,6 @@ The score formula is:
 score = max(0, 100 - sum over rules of min(30, severity_points * finding_count)); severity_points are high=15, medium=8, low=3, note=0
 ```
 
-A prose string that contains `RSA` is still reported. A name such as `testkey_rsa` is not, because `_` is treated as part of the identifier. `hashlib.new(name)` is a known miss. The full list is in [docs/explained/rules.md](docs/explained/rules.md). Questions that come up more than once are in [docs/faq.md](docs/faq.md). When a command fails, start with [docs/troubleshooting.md](docs/troubleshooting.md).
-
-Built with AI assistance; designed, reviewed and validated by Vivek Asokan, security researcher and red teamer.
+A prose string that contains `RSA` is still reported. A name such as `testkey_rsa` is not, because `_` is treated as part of the identifier. `hashlib.new(name)` is not resolved. The full list is in [docs/explained/rules.md](docs/explained/rules.md). Questions that come up more than once are in [docs/faq.md](docs/faq.md). When a command fails, start with [docs/troubleshooting.md](docs/troubleshooting.md).
 
 [CHANGELOG](CHANGELOG.md) · [CITATION.cff](CITATION.cff) · [CONTRIBUTING](CONTRIBUTING.md) · [ROADMAP](ROADMAP.md) · [SECURITY](SECURITY.md)

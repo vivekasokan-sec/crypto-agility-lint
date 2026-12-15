@@ -1,4 +1,4 @@
-# Three-machine lab for Vivek A. Images are pinned. Addresses in the
+# Three-machine lab. Images are pinned. Addresses in the
 # planted configs are RFC 5737 TEST-NET-1; this bridge is only so the
 # containers can start. Nothing is published.
 services:

@@ -9,7 +9,7 @@ The version in this tree is 0.1.0. The next three versions are the work below. N
 
 ## 0.3.0
 
-- Follow an algorithm that is built by concatenation or by a lookup the current matchers skip. `hashlib.new(name)` is a known miss and stays a miss until this can be done without guessing.
+- Follow an algorithm that is built by concatenation or by a lookup the current matchers skip. `hashlib.new(name)` is not resolved today, and stays that way until this can be done without guessing.
 - Print a count of findings per file next to the score. The score formula stays the capped penalty. It is still not divided by repository size.
 
 ## 0.4.0

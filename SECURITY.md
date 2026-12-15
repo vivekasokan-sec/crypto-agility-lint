@@ -4,7 +4,7 @@ crypto-agility-lint is a local static checker. It reads the files you pass it, w
 
 ## Reporting
 
-Send a report of a vulnerability in this tool to the repository owner, Vivek Asokan, through the private security channel on the host that holds the repository. Do not open a public issue for an unfixed bug in the parser or the report path.
+Send a report of a vulnerability in this tool to the repository owner through the private security channel on the host that holds the repository. Do not open a public issue for an unfixed bug in the parser or the report path.
 
 ## In scope
 

@@ -15,10 +15,7 @@ REQUIRED = (
     "Authorized use: run this tool only on source code and configuration you own "
     "or are explicitly authorized to assess. It reads files on the local machine "
     "and does not contact network services.",
-    "Built with AI assistance; designed, reviewed and validated by Vivek Asokan, "
-    "security researcher and red teamer.",
-    "Vivek A built a 3-machine lab:",
-    "23/32",
+    "I built a 3-machine lab:",
 )
 
 

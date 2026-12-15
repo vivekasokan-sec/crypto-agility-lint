@@ -38,7 +38,7 @@ Under CAL001, yes. The name is a literal outside the policy module. A migration 
 
 ## Why was `hashlib.new(name)` quiet?
 
-The algorithm is a parameter. The tool cannot see what `name` will be. That is a known miss. The lab file `lab/fixtures/viveka-web/dynamic.py` is the planted example.
+The algorithm is a parameter. The tool cannot see what `name` will be. That is a known gap. The lab file `lab/fixtures/viveka-web/dynamic.py` is the planted example.
 
 ## What are VIVEKA-DC and the other host names?
 

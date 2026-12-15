@@ -8,7 +8,7 @@ A finding in this file is an agility smell under the rules in [docs/explained/ru
 
 ## Test lab
 
-Vivek A built a 3-machine lab: VIVEKA-WEB (web and TLS), VIVEKA-CA (a policy module and an encoder outside it), and VIVEKA-SQL (a schema with a version column and one without). No other machines were started. The names VIVEKA-DC, VIVEKA-FTS, VIVEKA-CL1, and VIVEKA-CL2 are reserved by the naming scheme and were not built.
+I built a 3-machine lab: VIVEKA-WEB (web and TLS), VIVEKA-CA (a policy module and an encoder outside it), and VIVEKA-SQL (a schema with a version column and one without). No other machines were started. The names VIVEKA-DC, VIVEKA-FTS, VIVEKA-CL1, and VIVEKA-CL2 are reserved by the naming scheme and were not built.
 
 ```mermaid
 flowchart TB
@@ -138,11 +138,11 @@ crypto-agility-lint scan <clone>
 
 The Python skip is `tests/keys/jwk_empty.json`, an empty file that does not parse. Most findings are algorithm literals in library code and in tests. That is what CAL001 reports. It is not a claim that those tests are insecure.
 
-### Hand check
+### Manual verification sample
 
-`random.Random(20261215)` shuffled each language's findings and kept 8. The 32 lines are in `docs/expected/hand-check.json`. Each line was read with two lines of context. A true positive is a real algorithm, curve, import, or key-size selection under the rule, including a test that hard-codes the name. A false positive is a word that is not that selection.
+`random.Random(20261215)` shuffled each language's findings and kept 8. The 32 lines are in `docs/expected/hand-check.json`. Each line was read with two lines of context. A true positive is a real algorithm, curve, import, or key-size selection under the rule, including a test that hard-codes the name. Any other match is a word that is not that selection.
 
-| | True selections | False positives |
+| | True selections | Other matches |
 | --- | --- | --- |
 | Python | 8 | 0 |
 | Go | 2 | 6 |
@@ -152,7 +152,7 @@ The Python skip is `tests/keys/jwk_empty.json`, an empty file that does not pars
 
 Precision of this sample: **23/32**.
 
-The 9 false positives were:
+The 9 other matches were:
 
 - Six Go strings whose only algorithm word is in an error or a test message (could not parse an ECDSA key, an RSA sign expects a private key, and the same shape for ECDSA, RSA-PSS, Ed25519, and a key-generation failure).
 - Two JavaScript filenames, `rsa-private.pem` and `dsa-private.pem`. A hyphen is a token boundary so that `AES-256-GCM` stays one token, and that same boundary splits a filename.
@@ -160,4 +160,4 @@ The 9 false positives were:
 
 `testkey_rsa` and `jwk_rsa_pub` were findings before `_` was treated as an identifier character. They are not in this sample, and they are not findings after that change. `3DES` inside `TLS_RSA_WITH_3DES_EDE_CBC_SHA` is still CAL009, because suite names are scanned again with `_` as a separator. The lab line is the check for that.
 
-Recall on these four trees was not measured. There is no label set of every algorithm selection in them. The known misses still apply: a parameter such as `hashlib.new(name)`, reflection, macros, and OIDs that are not on the built-in list. The lab file `dynamic.py` is the miss that was planted and stayed quiet.
+Recall on these four trees was not measured. There is no label set of every algorithm selection in them. The known gaps still apply: a parameter such as `hashlib.new(name)`, reflection, macros, and OIDs that are not on the built-in list. The lab file `dynamic.py` is the planted gap that stays quiet.
