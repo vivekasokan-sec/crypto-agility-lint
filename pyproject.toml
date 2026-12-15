@@ -26,6 +26,7 @@ dependencies = ["PyYAML==6.0.5"]
 [project.optional-dependencies]
 # pytest 9.2.0 is above 9.0.3, the fix for PYSEC-2026-1845 / CVE-2025-71176.
 dev = [
+    "editables==0.6",
     "hatchling==1.33.0",
     "mypy==2.4.1",
     "pytest==9.2.0",

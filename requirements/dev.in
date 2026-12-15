@@ -2,6 +2,7 @@
 #   pip-compile --generate-hashes --allow-unsafe --resolver=backtracking \
 #     --output-file=requirements/dev.lock requirements/dev.in
 PyYAML==6.0.5
+editables==0.6
 hatchling==1.33.0
 setuptools==84.2.1
 mypy==2.4.1
