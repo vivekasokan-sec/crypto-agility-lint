@@ -30,7 +30,7 @@ dev = [
     "hatchling==1.33.0",
     "mypy==2.4.1",
     "pytest==9.2.0",
-    "ruff==0.17.7",
+    "ruff==0.17.8",
     "setuptools==84.2.1",
     "types-PyYAML==6.0.12.20261206",
 ]
