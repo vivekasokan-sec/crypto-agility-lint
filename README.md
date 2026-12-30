@@ -60,7 +60,7 @@ crypto-agility-lint --version
 Expected output:
 
 ```text
-crypto-agility-lint 0.1.0
+crypto-agility-lint 0.1.1
 ```
 
 For tests and `make verify`, use `python3 -m pip install -e ".[dev]"`. The hash lock is [requirements/dev.lock](requirements/dev.lock).

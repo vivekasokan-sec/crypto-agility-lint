@@ -1,7 +1,7 @@
 {
   "tool": {
     "name": "crypto-agility-lint",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "authorized_use": "Authorized use: run this tool only on source code and configuration you own or are explicitly authorized to assess. It reads files on the local machine and does not contact network services.",
   "root": "lab/fixtures",

@@ -14,7 +14,7 @@ python3 -m crypto_agility_lint --version
 Expected:
 
 ```text
-crypto-agility-lint 0.1.0
+crypto-agility-lint 0.1.1
 ```
 
 If `python3 -m pip` itself fails, the machine has no Python 3.11 or newer. This project does not support older Pythons.

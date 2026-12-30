@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 - 2026-12-30
 
+- Updated mypy from 2.4.1 to 2.5.0, ruff from 0.17.7 to 0.17.8, and types-PyYAML from 6.0.12.20261206 to 6.0.12.20261226.
+- Refreshed `requirements/dev.lock` to match these versions.
+- Updated the YAML loader type annotation for compatibility with the new types-PyYAML stubs.
 - Docs and licence notices. The homepage states the problem, the gap, the measured findings, and the credits. `NOTICE` and `THIRD_PARTY` record the CWE terms and PyYAML (MIT).
 
 ## 0.1.0 - 2026-12-15

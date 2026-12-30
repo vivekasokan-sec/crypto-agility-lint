@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Asokan
     given-names: Vivek
-version: 0.1.0
-date-released: 2026-12-15
+version: 0.1.1
+date-released: 2026-12-30
 license: Apache-2.0
 url: https://github.com/vivekasokan-sec/crypto-agility-lint
 repository-code: https://github.com/vivekasokan-sec/crypto-agility-lint

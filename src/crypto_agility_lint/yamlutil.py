@@ -8,7 +8,7 @@ import yaml
 class AliasRejectingLoader(yaml.SafeLoader):
     """SafeLoader that errors on anchors and aliases instead of expanding them."""
 
-    def compose_node(self, parent: yaml.Node | None, index: int) -> yaml.Node:
+    def compose_node(self, parent: yaml.Node | None, index: yaml.Node | int | None) -> yaml.Node:
         if self.check_event(yaml.AliasEvent):
             raise yaml.YAMLError("YAML aliases are disabled")
         node = super().compose_node(parent, index)

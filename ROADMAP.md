@@ -1,6 +1,6 @@
 # Roadmap
 
-The version in this tree is 0.1.0. The next three versions are the work below. None of them is a promise about a date.
+The version in this tree is 0.1.1. The next three versions are the work below. None of them is a promise about a date.
 
 ## 0.2.0
 
