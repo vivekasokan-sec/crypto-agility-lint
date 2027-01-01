@@ -1,6 +1,6 @@
 # Base image is pinned to the linux/amd64 digest that was pulled for the lab.
 # apt packages below are not hash-pinned. Pip installs use requirements/dev.lock.
-FROM python:3.12-slim@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git make ca-certificates \
